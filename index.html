@@ -7,30 +7,31 @@
   <link href="https://fonts.googleapis.com/css2?family=MedievalSharp&family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet"/>
   <style>
     :root {
-      --bg:            #0f0f0f;
-      --surface:       #1a1a1a;
-      --surface-light: #2d2d2d;
-      --text-primary:  #ffffff;
-      --text-secondary:#b8b8b8;
+      --bg:            #f5f1ed;
+      --bg-dark:       #e8e0d5;
+      --surface:       #faf7f2;
+      --surface-light: #f0e8dd;
+      --text-primary:  #2a1f15;
+      --text-secondary:#6b5b4f;
       --gold:          #d4af37;
       --gold-dark:     #aa8c2c;
-      --accent-red:    #c41e3a;
-      --accent-warm:   #e8a87c;
-      --shadow:        rgba(0,0,0,0.5);
-      --shadow-light:  rgba(212,175,55,0.15);
+      --accent-red:    #8b2e2e;
+      --accent-warm:   #d4956a;
+      --shadow:        rgba(42,31,21,0.3);
+      --shadow-light:  rgba(212,175,55,0.1);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
 
-    /* ── ELEGANT DARK THEME ── */
+    /* ── ELEGANT MEDIEVAL PARCHMENT ── */
     body {
-      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0f0f0f 100%);
+      background: linear-gradient(135deg, #f5f1ed 0%, #faf7f2 50%, #f0e8dd 100%);
       background-attachment: fixed;
       background-image:
-        radial-gradient(circle at 20% 50%, rgba(212,175,55,0.08) 0%, transparent 50%),
-        radial-gradient(circle at 80% 80%, rgba(196,30,58,0.05) 0%, transparent 50%),
-        linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0f0f0f 100%);
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='parchment'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='5' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' fill='%23f5f1ed' filter='url(%23parchment)' opacity='0.08'/%3E%3C/svg%3E"),
+        repeating-linear-gradient(90deg, transparent, transparent 1px, rgba(42,31,21,0.02) 1px, rgba(42,31,21,0.02) 2px),
+        repeating-linear-gradient(0deg, transparent, transparent 24px, rgba(212,175,55,0.03) 24px, rgba(212,175,55,0.03) 25px);
       color: var(--text-primary);
       font-family: 'Cinzel', serif;
       min-height: 100vh;
@@ -38,16 +39,14 @@
       font-weight: 400;
     }
 
-    /* Subtle grain texture */
+    /* Vignette edges for depth */
     body::before {
       content: '';
       position: fixed;
       inset: 0;
-      background-image:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' result='noise'/%3E%3CfeColorMatrix in='noise' type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100' height='100' fill='%23000' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      background: radial-gradient(ellipse at center, transparent 70%, rgba(42,31,21,0.12) 100%);
       pointer-events: none;
       z-index: 1;
-      mix-blend-mode: overlay;
     }
 
     /* ── WRAPPER ── */
@@ -67,16 +66,16 @@
     }
 
     .hero-border {
-      border: 1px solid var(--gold);
+      border: 2px solid var(--gold);
       border-radius: 0;
       padding: 48px 40px 40px;
       position: relative;
-      background: linear-gradient(135deg, rgba(26,26,26,0.8) 0%, rgba(45,45,45,0.4) 100%);
+      background: linear-gradient(135deg, rgba(250,247,242,0.6) 0%, rgba(240,232,221,0.4) 100%);
       box-shadow:
-        inset 0 0 80px rgba(212,175,55,0.08),
-        0 0 60px rgba(212,175,55,0.15),
-        0 20px 60px rgba(0,0,0,0.8);
-      backdrop-filter: blur(10px);
+        inset 0 0 80px rgba(212,175,55,0.06),
+        0 0 50px rgba(212,175,55,0.12),
+        0 20px 60px rgba(42,31,21,0.2);
+      backdrop-filter: blur(8px);
     }
 
     /* Corner ornaments */
@@ -110,10 +109,10 @@
       font-family: 'Cinzel Decorative', serif;
       font-size: clamp(36px, 11vw, 64px);
       font-weight: 700;
-      color: var(--gold);
+      color: var(--accent-red);
       letter-spacing: 0.03em;
       line-height: 1.2;
-      text-shadow: 0 0 40px rgba(212,175,55,0.3), 0 4px 20px rgba(0,0,0,0.8);
+      text-shadow: 1px 1px 4px rgba(42,31,21,0.2), 2px 2px 8px rgba(212,175,55,0.15);
       animation: fadeDown 0.8s ease both;
       word-spacing: 0.2em;
     }
@@ -146,13 +145,13 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: linear-gradient(to bottom, rgba(15,15,15,0.95) 0%, rgba(15,15,15,0.85) 100%);
+      background: linear-gradient(to bottom, rgba(245,241,237,0.96) 0%, rgba(245,241,237,0.92) 100%);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(212,175,55,0.3);
+      border-bottom: 1px solid var(--gold);
       overflow-x: auto;
       white-space: nowrap;
       scrollbar-width: none;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+      box-shadow: 0 8px 32px rgba(42,31,21,0.15);
     }
     .nav-wrap::-webkit-scrollbar { display: none; }
     .nav-inner { display: inline-flex; padding: 0 32px; }
@@ -176,9 +175,9 @@
       transform: translateY(-2px);
     }
     .nav-btn.active {
-      color: var(--gold);
-      border-bottom-color: var(--gold);
-      box-shadow: 0 -2px 12px rgba(212,175,55,0.2);
+      color: var(--accent-red);
+      border-bottom-color: var(--accent-red);
+      box-shadow: 0 -2px 12px rgba(139,46,46,0.15);
     }
 
     /* ── SECTION ── */
