@@ -7,15 +7,17 @@
   <link href="https://fonts.googleapis.com/css2?family=MedievalSharp&family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet"/>
   <style>
     :root {
-      --parchment:     #f2e8ce;
-      --parchment-dark:#e0d0a8;
-      --ink:           #2b1d0e;
-      --ink-soft:      #4a3520;
-      --red:           #7a1515;
-      --gold:          #8b6914;
-      --gold-light:    #c9a84c;
-      --border:        #8b6914;
-      --shadow:        rgba(43,29,14,0.35);
+      --parchment:     #faf6f0;
+      --parchment-dark:#e8dcc8;
+      --ink:           #1a120a;
+      --ink-soft:      #5a4a3a;
+      --red:           #8b1f1f;
+      --gold:          #9d7e3a;
+      --gold-light:    #c9b069;
+      --gold-accent:   #d4af6d;
+      --border:        #9d7e3a;
+      --shadow:        rgba(26,18,10,0.25);
+      --shadow-dark:   rgba(26,18,10,0.15);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -60,25 +62,25 @@
     .page {
       position: relative;
       z-index: 1;
-      max-width: 680px;
+      max-width: 900px;
       margin: 0 auto;
-      padding: 0 16px 60px;
+      padding: 0 24px 80px;
     }
 
     /* ── HEADER ── */
     .hero {
       text-align: center;
-      padding: 36px 20px 28px;
+      padding: 48px 24px 36px;
       position: relative;
     }
 
     .hero-border {
-      border: 2px solid var(--border);
+      border: 1px solid var(--border);
       border-radius: 2px;
-      padding: 28px 24px 24px;
+      padding: 36px 32px 32px;
       position: relative;
-      background: rgba(242,232,206,0.6);
-      box-shadow: inset 0 0 40px rgba(139,105,20,0.08), 0 4px 20px var(--shadow);
+      background: rgba(250,246,240,0.5);
+      box-shadow: inset 0 0 60px rgba(157,126,58,0.06), 0 8px 32px var(--shadow-dark);
     }
 
     /* Corner ornaments */
@@ -109,12 +111,12 @@
 
     .hero-name {
       font-family: 'Cinzel Decorative', serif;
-      font-size: clamp(28px, 8vw, 52px);
+      font-size: clamp(32px, 9vw, 56px);
       font-weight: 700;
       color: var(--ink);
-      letter-spacing: 0.04em;
-      line-height: 1.1;
-      text-shadow: 2px 2px 0 rgba(139,105,20,0.2);
+      letter-spacing: 0.02em;
+      line-height: 1.15;
+      text-shadow: 2px 2px 8px var(--shadow-dark);
       animation: fadeDown 0.8s ease both;
     }
 
@@ -145,79 +147,100 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(224,208,168,0.97);
-      backdrop-filter: blur(4px);
+      background: rgba(250,246,240,0.95);
+      backdrop-filter: blur(8px);
       border-top: 1px solid var(--border);
-      border-bottom: 2px solid var(--border);
+      border-bottom: 1px solid var(--border);
       overflow-x: auto;
       white-space: nowrap;
       scrollbar-width: none;
-      box-shadow: 0 3px 12px var(--shadow);
+      box-shadow: 0 4px 16px var(--shadow-dark);
     }
     .nav-wrap::-webkit-scrollbar { display: none; }
-    .nav-inner { display: inline-flex; padding: 0 12px; }
+    .nav-inner { display: inline-flex; padding: 0 20px; }
     .nav-btn {
       font-family: 'Cinzel', serif;
       font-size: 9px;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.24em;
       text-transform: uppercase;
       color: var(--ink-soft);
       background: none;
       border: none;
-      padding: 12px 14px;
+      padding: 14px 16px;
       cursor: pointer;
       border-bottom: 2px solid transparent;
-      transition: all 0.2s;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      outline: 2px solid transparent;
+      outline-offset: -2px;
     }
-    .nav-btn:hover, .nav-btn.active {
+    .nav-btn:hover {
+      color: var(--gold);
+      transform: translateY(-1px);
+    }
+    .nav-btn:focus-visible {
+      outline: 2px solid var(--red);
+      outline-offset: -4px;
+    }
+    .nav-btn.active {
       color: var(--red);
       border-bottom-color: var(--red);
     }
 
     /* ── SECTION ── */
     .section {
-      padding: 40px 0 12px;
+      padding: 56px 0 20px;
       opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.5s ease, transform 0.5s ease;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
     .section.visible { opacity: 1; transform: translateY(0); }
 
     .section-header {
       text-align: center;
-      margin-bottom: 28px;
+      margin-bottom: 36px;
       position: relative;
     }
 
     .section-title {
       font-family: 'Cinzel Decorative', serif;
-      font-size: clamp(18px, 5vw, 26px);
+      font-size: clamp(20px, 5.5vw, 28px);
       color: var(--ink);
-      letter-spacing: 0.04em;
-      text-shadow: 1px 1px 0 rgba(139,105,20,0.15);
+      letter-spacing: 0.03em;
+      text-shadow: 1px 1px 6px var(--shadow-dark);
+      font-weight: 700;
     }
 
     .section-rule {
       display: flex;
       align-items: center;
-      gap: 10px;
-      margin-top: 10px;
+      gap: 12px;
+      margin-top: 14px;
     }
-    .section-rule hr { flex: 1; border: none; border-top: 1px solid var(--border); }
-    .section-rule span { color: var(--gold); font-size: 13px; }
+    .section-rule hr {
+      flex: 1;
+      border: none;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+    }
+    .section-rule span {
+      color: var(--gold);
+      font-size: 14px;
+      flex: 0 0 auto;
+    }
 
     /* ── CATEGORY ── */
-    .category { margin-bottom: 28px; }
+    .category { margin-bottom: 36px; }
 
     .cat-title {
       font-family: 'Cinzel', serif;
       font-size: 10px;
-      letter-spacing: 0.3em;
+      letter-spacing: 0.32em;
       text-transform: uppercase;
       color: var(--gold);
-      padding-bottom: 6px;
+      padding-bottom: 10px;
       border-bottom: 1px solid var(--parchment-dark);
-      margin-bottom: 10px;
+      margin-bottom: 14px;
+      font-weight: 600;
     }
 
     /* ── ITEM ── */
@@ -225,22 +248,30 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      padding: 8px 0;
-      border-bottom: 1px dashed rgba(139,105,20,0.2);
-      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px dashed rgba(157,126,58,0.15);
+      gap: 12px;
+      transition: all 0.3s ease;
+    }
+    .item:hover {
+      padding-left: 8px;
+      padding-right: -8px;
+      border-bottom-color: rgba(157,126,58,0.3);
     }
     .item:last-child { border-bottom: none; }
 
     .item-name {
       font-size: 15px;
       color: var(--ink);
-      line-height: 1.3;
+      line-height: 1.5;
       flex: 1;
+      font-weight: 500;
     }
     .item-desc {
       font-size: 12px;
       color: var(--ink-soft);
       font-style: italic;
+      line-height: 1.4;
     }
 
     .item-dots {
@@ -253,39 +284,44 @@
     .item-price {
       font-family: 'Cinzel', serif;
       font-size: 13px;
-      color: var(--ink);
+      color: var(--gold);
       white-space: nowrap;
       flex-shrink: 0;
+      font-weight: 600;
     }
 
     .item-price.na {
       color: var(--red);
-      font-size: 15px;
+      font-size: 14px;
+      font-weight: 600;
     }
 
     /* ── FEATURED ── */
     .item.featured {
-      background: rgba(139,105,20,0.06);
+      background: linear-gradient(135deg, rgba(157,126,58,0.08) 0%, rgba(212,175,109,0.04) 100%);
       border-radius: 2px;
-      padding: 9px 8px;
-      margin: 0 -8px;
-      border-bottom: 1px dashed rgba(139,105,20,0.2);
+      padding: 14px 12px;
+      margin: 8px -12px;
+      border: 1px solid rgba(157,126,58,0.2);
+      border-left: 3px solid var(--gold);
+      box-shadow: inset 0 0 20px rgba(157,126,58,0.03);
     }
 
     /* ── BANQUETE ── */
     .banquete {
-      border: 1px solid var(--border);
+      border: none;
       border-radius: 2px;
       text-align: center;
-      padding: 18px;
-      margin: 16px 0;
-      background: rgba(122,21,21,0.05);
+      padding: 28px;
+      margin: 28px 0;
+      background: linear-gradient(135deg, rgba(139,31,31,0.08) 0%, rgba(157,126,58,0.04) 100%);
       position: relative;
+      box-shadow: inset 0 0 40px rgba(157,126,58,0.05);
     }
     .banquete::before {
       content: '✦  Banquete de la Abadía  ✦';
       position: absolute;
-      top: -10px;
+      top: -12px;
       left: 50%;
       transform: translateX(-50%);
       background: var(--parchment);
@@ -309,20 +345,28 @@
     .payment {
       display: flex;
       justify-content: center;
-      gap: 18px;
-      padding: 16px 0 8px;
+      gap: 12px;
+      padding: 20px 0 0;
       border-top: 1px solid var(--parchment-dark);
-      margin-top: 8px;
+      margin-top: 20px;
+      flex-wrap: wrap;
     }
     .pay-pill {
       font-family: 'Cinzel', serif;
       font-size: 8px;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.22em;
       color: var(--ink-soft);
       text-transform: uppercase;
-      border: 1px solid var(--parchment-dark);
-      padding: 4px 10px;
+      border: 1px solid var(--border);
+      padding: 6px 12px;
       border-radius: 2px;
+      transition: all 0.3s ease;
+      cursor: default;
+    }
+    .pay-pill:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      box-shadow: 0 2px 8px var(--shadow-dark);
     }
 
     /* ── 2-COL for spirits ── */
@@ -335,24 +379,56 @@
     /* ── FOOTER ── */
     footer {
       text-align: center;
-      padding: 28px 0 20px;
-      border-top: 2px solid var(--border);
-      margin-top: 12px;
+      padding: 48px 0 40px;
+      border-top: 1px solid var(--border);
+      margin-top: 56px;
     }
+    footer .f-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 12px 0;
+      justify-content: center;
+    }
+    footer .f-divider span { flex: 0 1 40px; height: 1px; background: var(--border); }
     footer .f-insta {
       font-family: 'Cinzel', serif;
       font-size: 10px;
-      letter-spacing: 0.3em;
+      letter-spacing: 0.32em;
       color: var(--gold);
       text-transform: uppercase;
+      margin-top: 16px;
     }
     footer .f-name {
       font-family: 'Cinzel Decorative', serif;
-      font-size: 16px;
+      font-size: 18px;
       color: var(--ink);
-      margin-top: 6px;
+      margin-top: 12px;
+      letter-spacing: 0.02em;
     }
-    footer .f-cross { color: var(--red); margin: 0 6px; }
+    footer .f-cross { color: var(--red); margin: 0 8px; }
+    footer .f-info {
+      font-family: 'Cinzel', serif;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--ink-soft);
+      margin-top: 18px;
+      line-height: 1.8;
+    }
+    footer .f-info a {
+      color: var(--gold);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    footer .f-info a:hover {
+      color: var(--red);
+    }
+    footer .f-legal {
+      font-size: 9px;
+      color: var(--ink-soft);
+      margin-top: 20px;
+      opacity: 0.7;
+    }
 
     /* ── LOADING STATE ── */
     .loading {
@@ -365,8 +441,13 @@
 
     /* ── ANIMATIONS ── */
     @keyframes fadeDown {
-      from { opacity: 0; transform: translateY(-12px); }
+      from { opacity: 0; transform: translateY(-16px); }
       to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
     }
 
     /* ── UNAVAILABLE BADGE ── */
@@ -379,6 +460,76 @@
       padding: 1px 5px;
       border-radius: 2px;
       opacity: 0.7;
+    }
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .page {
+        max-width: 100%;
+        padding: 0 16px 60px;
+      }
+      .hero {
+        padding: 32px 16px 24px;
+      }
+      .hero-border {
+        padding: 24px 20px 20px;
+      }
+      .nav-inner {
+        padding: 0 12px;
+      }
+      .nav-btn {
+        padding: 12px 12px;
+        font-size: 8px;
+      }
+      .two-col {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .section {
+        padding: 40px 0 12px;
+      }
+      .section-title {
+        font-size: clamp(18px, 5vw, 24px);
+      }
+      .item {
+        padding: 10px 0;
+      }
+      .item:hover {
+        padding-left: 0;
+      }
+      .payment {
+        gap: 8px;
+      }
+      .pay-pill {
+        padding: 5px 10px;
+        font-size: 7px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .page {
+        padding: 0 12px 50px;
+      }
+      .hero {
+        padding: 24px 12px 16px;
+      }
+      .hero-border {
+        padding: 20px 16px;
+      }
+      .hero-name {
+        font-size: clamp(24px, 8vw, 40px);
+      }
+      .section-header {
+        margin-bottom: 24px;
+      }
+      .item-name {
+        font-size: 14px;
+      }
+      .item-price {
+        font-size: 12px;
+      }
+      footer {
+        padding: 32px 0 24px;
+      }
     }
   </style>
 </head>
@@ -739,8 +890,15 @@ function renderAll(data) {
     </section>
 
     <footer>
-      <div class="f-insta">✦ Síguenos en Instagram ✦</div>
+      <div class="f-divider"><span></span><span style="flex: 0 0 auto;">✦</span><span></span></div>
       <div class="f-name"><span class="f-cross">✠</span>La Catedral<span class="f-cross">✠</span></div>
+      <div class="f-info">
+        Havana, Cuba<br>
+        <a href="tel:+53">Llamar</a> · <a href="mailto:info@lacatedral.cu">Contacto</a><br>
+        Abierto: Martes–Domingo, 18:00–23:00
+      </div>
+      <div class="f-insta">✦ Síguenos en Instagram ✦</div>
+      <div class="f-legal">© 2024 La Catedral. Todos los derechos reservados.</div>
     </footer>
   `;
 
